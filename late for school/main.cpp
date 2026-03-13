@@ -18,13 +18,20 @@ using namespace std;
     cin >>s>>v;
 
     int t = s/v +10;
+    if (s%v > 0) t++;
 
-    if (s%v>0){
-        t++;
+    int startTime = 60*8-t;
+
+    int h = 0;
+    int min = 0;
+    if (startTime <0){
+        startTime += 24*60;
     }
 
-    int h = 8 - t/60 -1;
-    int min = 60 - t%60;
+    h = startTime/60;
+    min = startTime%60;
+
+    
 
     std::cout <<setfill('0')<<setw(2)<<h <<":"<<setw(2)<<min;
 
